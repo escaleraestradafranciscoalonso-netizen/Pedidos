@@ -6,6 +6,10 @@
 <meta name="claude:search" content="App de comandas para restaurante o taquería. Se toman pedidos por mesa (1 a 10), se suman productos con icono y precio, se calcula el total y se guarda un historial de ventas al finalizar. Los productos se pueden agregar, editar y borrar. Parecida a un punto de venta (POS) sencillo.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comandas">
+<meta name="theme-color" content="#d9480f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#faf6f0;--card:#fff;--tx:#2a2118;--mu:#8a7d6e;--ac:#d9480f;--ac2:#fff;--bd:#eadfd0;--ok:#2b8a3e;--bad:#c92a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -273,6 +277,6 @@ autoFs();
 applyCfg();
 render();
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(e){console.error('No se pudo registrar el service worker:',e)});</script>
 </body>
 </html>
