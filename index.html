@@ -84,6 +84,7 @@ textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(
 .cat::after{content:"";flex:1;height:1px;background:var(--bd)}
 .cat:first-of-type{margin-top:6px}
 </style>
+<style>*{touch-action:manipulation}</style>
 </head>
 <body>
 <noscript><div style="margin:70px 16px;padding:18px;border:2px solid #d9480f;border-radius:12px;font-size:18px;text-align:center"><b>Este visor no puede ejecutar la app</b><br><br>Guarda el archivo y ábrelo así (no necesita Internet):<br><br><b>Android o computadora:</b> con Google Chrome.<br><br><b>iPhone:</b> instala la app gratuita Sitecase y comparte este archivo con ella.</div></noscript>
@@ -264,6 +265,7 @@ document.getElementById("fs").addEventListener("click",function(){
   if(p&&p.catch)p.catch(function(){fsNote("No se pudo activar la pantalla completa en este navegador.")});
  }catch(x){fsNote("No se pudo activar la pantalla completa en este navegador.")}
 });
+if(navigator.standalone)document.getElementById("fs").style.display="none";
 document.addEventListener("fullscreenchange",fsLabel);
 document.addEventListener("webkitfullscreenchange",fsLabel);
 document.addEventListener("change",function(ev){var t=ev.target;if(t.id=="fimg"&&t.files&&t.files[0]){snap();readImg(t.files[0],function(u){S.eimg=u;render()})}});
